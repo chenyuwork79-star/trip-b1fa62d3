@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>名古屋家族旅行 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* 版面：單欄口袋手冊。頂部固定日期列，每天一張卡；交通用名古屋各路線的真實代表色 */
+:root{
+  --bg:#F1F3F7; --surface:#FFFFFF; --ink:#1A2130; --muted:#586274; --line:#D8DEE8;
+  --accent:#2D4A9A; --accent-soft:#E4EAF7;
+  --ok:#1D7A4C; --ok-soft:#E1F2E8; --warn:#93650F; --warn-soft:#FAF0D9; --risk:#AE3824; --risk-soft:#F8E3DE;
+  --check-bg:#FFF8E3; --check-line:#E4C25E; --check-ink:#6B4E00;
+  --tbd-bg:#ECE7F6; --tbd-ink:#5B3F96;
+  --higashiyama:#D9A000; --meijo:#7A4FA3; --meitetsu:#D52B1E; --kintetsu:#1F57A6; --linimo:#1693B5; --jr:#E8711B; --car:#5D6678; --bus:#2B8A73; --walk:#8A93A3;
+  --f-body:"Noto Sans TC","PingFang TC","Heiti TC","Microsoft JhengHei",sans-serif;
+  --f-num:"Space Grotesk","Noto Sans TC",ui-sans-serif,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F131B; --surface:#171C27; --ink:#E6EAF2; --muted:#9BA5B7; --line:#2A3243;
+    --accent:#93AAF0; --accent-soft:#1D2643;
+    --ok:#6FCF9B; --ok-soft:#15291F; --warn:#E8C063; --warn-soft:#2C2412; --risk:#F08D7A; --risk-soft:#33191A;
+    --check-bg:#2A2410; --check-line:#7A6420; --check-ink:#F1D78A;
+    --tbd-bg:#2A2340; --tbd-ink:#C7B5F2;
+    --walk:#7C8596;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F131B; --surface:#171C27; --ink:#E6EAF2; --muted:#9BA5B7; --line:#2A3243;
+  --accent:#93AAF0; --accent-soft:#1D2643;
+  --ok:#6FCF9B; --ok-soft:#15291F; --warn:#E8C063; --warn-soft:#2C2412; --risk:#F08D7A; --risk-soft:#33191A;
+  --check-bg:#2A2410; --check-line:#7A6420; --check-ink:#F1D78A;
+  --tbd-bg:#2A2340; --tbd-ink:#C7B5F2;
+  --walk:#7C8596;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto}
+h1,h2,h3{text-wrap:balance;margin:0}
+p{margin:0}
+ul{margin:0;padding-left:1.2em}
+a{color:var(--accent)}
+time,.num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+
+/* 封面 */
+.cover{padding-block:32px 20px;display:grid;gap:20px}
+.eyebrow{font-family:var(--f-num);font-weight:700;letter-spacing:.12em;font-size:13px;color:var(--accent);text-transform:uppercase}
+.cover h1{font-size:clamp(30px,7vw,44px);font-weight:900;line-height:1.2;letter-spacing:.02em}
+.cover .sub{color:var(--muted);max-width:36em}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.fact h3{font-size:13px;letter-spacing:.08em;color:var(--muted);font-weight:700;margin-bottom:6px}
+.fact dl{margin:0;display:grid;gap:8px}
+.fact dt{font-weight:700}
+.fact dd{margin:0;color:var(--muted);font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:var(--muted);align-items:center}
+
+/* 日期列 */
+.days{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
+  margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));}
+.days-inner{max-width:760px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.days-inner::-webkit-scrollbar{display:none}
+.days a{flex:0 0 auto;display:grid;justify-items:center;gap:2px;text-decoration:none;color:var(--ink);
+  background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-width:62px}
+.days a .num{font-weight:700;font-size:15px;line-height:1.2}
+.days a span:last-child{font-size:12px;color:var(--muted);line-height:1.2}
+.days a.on{border-color:var(--accent);background:var(--accent-soft)}
+.days a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c)}
+
+/* 標籤 */
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;line-height:1.6;white-space:nowrap}
+.st-ok{background:var(--ok-soft);color:var(--ok)}
+.st-warn{background:var(--warn-soft);color:var(--warn)}
+.st-risk{background:var(--risk-soft);color:var(--risk)}
+.who{background:var(--accent-soft);color:var(--accent)}
+.tbd{background:var(--tbd-bg);color:var(--tbd-ink);font-size:12px;padding:0 8px}
+
+/* 每日卡片 */
+main{display:grid;gap:20px;padding-top:20px}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;scroll-margin-top:84px;display:grid;gap:16px;min-width:0}
+.day-head{display:flex;gap:16px;align-items:flex-start}
+.date{display:grid;justify-items:center;min-width:64px;padding-right:16px;border-right:1px solid var(--line)}
+.date .md{font-family:var(--f-num);font-weight:700;font-size:30px;line-height:1.1}
+.date .wd{font-size:13px;color:var(--muted)}
+.head-text{display:grid;gap:8px;min-width:0}
+.head-text h2{font-size:21px;font-weight:900;line-height:1.35}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.lead{color:var(--muted)}
+
+/* 時間軸 */
+.tl{list-style:none;margin:0;padding:0;display:grid}
+.tl li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding-block:8px;position:relative}
+.tl li+li{border-top:1px dashed var(--line)}
+.tl time{font-weight:700;font-size:15px;padding-top:1px}
+.tl .ev{min-width:0;display:grid;gap:4px}
+.tl .ev b{font-weight:700}
+.tl .ev p{font-size:14px;color:var(--muted)}
+.tl li.move time{color:var(--muted);font-weight:500}
+.ride{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;line-height:1.5}
+.ride .line{display:inline-flex;align-items:center;gap:6px;font-weight:700;border:1px solid var(--line);border-left:6px solid var(--c);border-radius:6px;padding:1px 8px;background:var(--surface)}
+.ride .leg{color:var(--ink)}
+
+/* 提醒區 */
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.note{border-radius:10px;padding:12px 14px;font-size:14px;min-width:0}
+.note h3{font-size:14px;font-weight:900;margin-bottom:4px}
+.note.kid{background:var(--accent-soft)}
+.note.kid h3{color:var(--accent)}
+.note.check{background:var(--check-bg);border:1px solid var(--check-line);color:var(--check-ink)}
+.note.check li,.note.check p{color:var(--check-ink)}
+.note li+li{margin-top:2px}
+
+/* 方案切換 */
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:8px;padding:6px 14px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.panel{display:grid;gap:16px}
+.risk{border:1px solid var(--risk);border-radius:10px;padding:14px 16px;display:grid;gap:10px;background:var(--risk-soft)}
+.risk h3{font-size:15px;color:var(--risk);font-weight:900}
+.risk ol,.risk ul{margin:0;padding-left:1.3em;font-size:14px}
+.risk li+li{margin-top:4px}
+.risk .sub-h{font-weight:900;font-size:14px}
+
+/* 待辦 */
+.block{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:12px;scroll-margin-top:84px}
+.block h2{font-size:20px;font-weight:900}
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.todo li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:8px 0;border-bottom:1px dashed var(--line)}
+.todo li:last-child{border-bottom:0}
+.todo input{width:20px;height:20px;margin-top:4px;accent-color:var(--accent)}
+.todo label{cursor:pointer}
+.todo .when{font-family:var(--f-num);font-weight:700;color:var(--accent);margin-right:6px}
+.todo input:checked+label{color:var(--muted);text-decoration:line-through}
+
+/* 緊急資訊 */
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:6px;min-width:0}
+.card h3{font-size:15px;font-weight:900}
+.card p{font-size:14px;color:var(--muted)}
+.copy-row{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.copy-row span{user-select:all;font-size:14px;min-width:0;overflow-wrap:anywhere}
+a.copy{text-decoration:none;display:inline-block}
+.copy{font:inherit;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--bg);color:var(--accent);border-radius:6px;padding:2px 8px;cursor:pointer}
+
+details.src summary{cursor:pointer;font-weight:900;font-size:16px}
+details.src ul{margin-top:10px;font-size:14px;display:grid;gap:4px;overflow-wrap:anywhere}
+.foot{color:var(--muted);font-size:13px;text-align:center;padding-top:8px}
+
+@media (max-width:480px){
+  .day,.block{padding:16px}
+  .date{min-width:52px;padding-right:12px}
+  .date .md{font-size:26px}
+  .tl li{grid-template-columns:48px 1fr;gap:10px}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{
+  .panel[data-label]::before{content:attr(data-label);display:block;font-weight:700;font-size:14px;padding:6px 10px;margin:10px 0 4px;background:#E4EAF7;border-left:4px solid #2D4A9A;border-radius:4px}
+  .panel,.panel[hidden]{display:block!important}
+  .panel>*+*{margin-top:14px}
+  .day,.tl,.risk{display:block!important}
+  .day>*+*{margin-top:14px}
+  .risk>*+*{margin-top:8px}
+  .day{break-inside:auto!important}
+  .risk,.notes,.tl li,.panel[data-label]::before{break-inside:avoid}
+  .panel[data-label]::before{break-after:avoid}
+  .days,.tabs,.copy{display:none!important}
+  .panel[hidden]{display:grid!important}
+  .day{break-inside:avoid-page;border-color:#999}
+  body{background:#fff;color:#000}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="cover">
+    <div class="eyebrow">2027 · 1/1 – 1/8 · Nagoya</div>
+    <h1>名古屋家族旅行</h1>
+    <p class="sub">9 位大人、2 位小朋友（4 歲、1.7 歲），分兩組抵達，1/3 晚上在榮的飯店會合。往下滑看每天的行程，最下面有出發前待辦。</p>
+    <div class="facts">
+      <section class="fact">
+        <h3>分組</h3>
+        <dl>
+          <div><dt>A 組｜4 大 1 小（1.7 歲）</dt><dd>1/1 晚上先到</dd></div>
+          <div><dt>B 組｜5 大 1 小（4 歲，含 2 位長輩）</dt><dd>1/3 晚上到</dd></div>
+        </dl>
+      </section>
+      <section class="fact">
+        <h3>航班</h3>
+        <dl>
+          <div><dt>A 組去程 JX838</dt><dd><span class="num">1/1 14:55</span> 桃園 → <span class="num">18:30</span> 中部機場</dd></div>
+          <div><dt>B 組去程 <span class="pill tbd">待定</span></dt><dd>1/3 下午出發</dd></div>
+          <div><dt>回程 JX839</dt><dd><span class="num">1/8 19:40</span> 中部機場 → <span class="num">22:15</span> 桃園</dd></div>
+        </dl>
+      </section>
+      <section class="fact">
+        <h3>住宿</h3>
+        <dl>
+          <div><dt>1/1–1/3 Washington R&amp;B 名古屋駅前</dt><dd>A 組｜名古屋車站旁｜退房 10:00</dd></div>
+          <div><dt>1/3–1/8 Royal Park Iconic 名古屋</dt><dd>全員｜榮｜入住 15:00、退房 11:00</dd></div>
+        </dl>
+      </section>
+    </div>
+    <div class="legend">
+      <span class="pill st-ok">輕鬆</span>
+      <span class="pill st-warn">要注意</span>
+      <span class="pill st-risk">有備案</span>
+      <span>黃色框＝出發前再確認一次</span>
+      <span class="pill tbd">待定</span><span>＝還沒決定</span>
+    </div>
+  </header>
+</div>
+
+<nav class="days" aria-label="跳到某一天">
+  <div class="days-inner">
+    <a href="#d1"><span class="num">1/1</span><span><i class="dot" style="--c:var(--ok)"></i> 抵達</span></a>
+    <a href="#d2"><span class="num">1/2</span><span><i class="dot" style="--c:var(--risk)"></i> 伊勢</span></a>
+    <a href="#d3"><span class="num">1/3</span><span><i class="dot" style="--c:var(--ok)"></i> 會合</span></a>
+    <a href="#d4"><span class="num">1/4</span><span><i class="dot" style="--c:var(--ok)"></i> 吉卜力</span></a>
+    <a href="#d5"><span class="num">1/5</span><span><i class="dot" style="--c:var(--risk)"></i> 高山</span></a>
+    <a href="#d6"><span class="num">1/6</span><span><i class="dot" style="--c:var(--ok)"></i> 熱田</span></a>
+    <a href="#d7"><span class="num">1/7</span><span><i class="dot" style="--c:var(--ok)"></i> 名駅</span></a>
+    <a href="#d8"><span class="num">1/8</span><span><i class="dot" style="--c:var(--warn)"></i> 回家</span></a>
+    <a href="#todo"><span class="num">TODO</span><span>待辦</span></a>
+  </div>
+</nav>
+
+<div class="wrap">
+<main>
+
+<!-- 1/1 -->
+<section class="day" id="d1">
+  <div class="day-head">
+    <div class="date"><span class="md">1/1</span><span class="wd">週五</span></div>
+    <div class="head-text">
+      <h2>A 組抵達名古屋</h2>
+      <div class="tags"><span class="pill who">A 組</span><span class="pill st-ok">輕鬆</span></div>
+    </div>
+  </div>
+  <p class="lead">晚上落地，搭名鉄進市區，今天只要平安入住就好。</p>
+  <ol class="tl">
+    <li><time>18:30</time><div class="ev"><b>降落中部機場 第 1 航廈</b><p>入境、領行李，帶幼兒抓 1 小時。</p></div></li>
+    <li class="move"><time>19:37</time><div class="ev">
+      <span class="ride"><span class="line" style="--c:var(--meitetsu)">名鉄 μSKY</span><span class="leg">機場 → 名鉄名古屋 · 29 分</span></span>
+      <p>全車指定席，每人要加買 μ 券 450 日圓。沒趕上就搭下一班 20:07 → 20:36。</p></div></li>
+    <li><time>20:06</time><div class="ev"><b>抵達名鉄名古屋站</b>
+      <span class="ride"><span class="line" style="--c:var(--walk)">步行</span><span class="leg">到飯店約 10 分</span></span></div></li>
+    <li><time>20:20</time><div class="ev"><b>入住 Washington R&amp;B 名古屋駅前</b></div></li>
+  </ol>
+  <div class="notes">
+    <div class="note kid"><h3>帶小孩、長輩</h3><ul>
+      <li>元旦晚上很多餐廳沒開，晚餐在機場吃，或在便利商店買回飯店。</li>
+      <li>1/1–1/3 電車照週末假日班表行駛。</li>
+    </ul></div>
+    <div class="note check"><h3>出發前再確認</h3><ul>
+      <li>機場 1/1 晚上有哪些餐廳營業（官方還沒公告）</li>
+      <li>名鉄機場到名古屋的基本車票價格</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 1/2 -->
+<section class="day" id="d2">
+  <div class="day-head">
+    <div class="date"><span class="md">1/2</span><span class="wd">週六</span></div>
+    <div class="head-text">
+      <h2>伊勢神宮一日</h2>
+      <div class="tags"><span class="pill who">A 組</span><span class="pill st-risk">有備案</span></div>
+    </div>
+  </div>
+  <p class="lead">新年參拜人潮最多的三天之一。早出發、14:54 前離開，人一多就改走備案。</p>
+  <div class="tabs" role="tablist" data-tabs>
+    <button role="tab" id="t2a" aria-controls="p2a" aria-selected="true">主方案：伊勢神宮</button>
+    <button role="tab" id="t2b" aria-controls="p2b" aria-selected="false">備案：留在名古屋</button>
+  </div>
+  <div class="panel" id="p2a" data-label="主方案：伊勢神宮" role="tabpanel" aria-labelledby="t2a">
+    <ol class="tl">
+      <li><time>07:30</time><div class="ev"><b>到近鉄名古屋站</b><p>從飯店走過去。特急指定席要事先買好。</p></div></li>
+      <li class="move"><time>07:50</time><div class="ev">
+        <span class="ride"><span class="line" style="--c:var(--kintetsu)">近鉄特急</span><span class="leg">近鉄名古屋 → 五十鈴川 · 約 80 分</span></span></div></li>
+      <li><time>09:12</time><div class="ev"><b>抵達五十鈴川站</b>
+        <span class="ride"><span class="line" style="--c:var(--bus)">公車／計程車</span><span class="leg">到內宮</span></span></div></li>
+      <li><time>09:30</time><div class="ev"><b>內宮參拜</b><p>1 月參拜時間平常是 5:00–18:00。</p></div></li>
+      <li><time>11:30</time><div class="ev"><b>托福橫丁（おかげ横丁）吃午餐、逛街</b></div></li>
+      <li class="move"><time>13:00</time><div class="ev">
+        <span class="ride"><span class="line" style="--c:var(--bus)">三重交通 51 號</span><span class="leg">內宮 → 外宮 · 520 日圓</span></span></div></li>
+      <li><time>13:30</time><div class="ev"><b>外宮參拜</b>
+        <span class="ride"><span class="line" style="--c:var(--walk)">步行</span><span class="leg">到伊勢市站</span></span></div></li>
+      <li class="move"><time>14:54</time><div class="ev">
+        <span class="ride"><span class="line" style="--c:var(--kintetsu)">近鉄特急</span><span class="leg">伊勢市 → 近鉄名古屋 · 16:17 到</span></span></div></li>
+      <li><time>16:45</time><div class="ev"><b>回到飯店休息</b></div></li>
+    </ol>
+  </div>
+  <div class="panel" id="p2b" data-label="備案：留在名古屋" role="tabpanel" aria-labelledby="t2b" hidden>
+    <ol class="tl">
+      <li><time>09:30</time><div class="ev"><b>名古屋城</b><p>1/2 是新年第一天開門，9:00–16:30，逛 1–1.5 小時。從名古屋站搭計程車最省事。</p></div></li>
+      <li><time>11:30</time><div class="ev"><b>午餐</b></div></li>
+      <li class="move"><time>12:45</time><div class="ev">
+        <span class="ride"><span class="line" style="--c:var(--meijo)">地鐵名城線</span><span class="leg">到金山</span></span>
+        <span class="ride"><span class="line" style="--c:var(--meijo)">地鐵名港線</span><span class="leg">金山 → 名古屋港 · 約 12 分</span></span></div></li>
+      <li><time>13:30</time><div class="ev"><b>名古屋港水族館</b><p>新年照常開放，冬天 9:30–17:00。海豚表演 14:30、16:00。全館逛完約 2–3 小時。</p></div></li>
+      <li><time>17:00</time><div class="ev"><b>回飯店</b></div></li>
+    </ol>
+  </div>
+  <div class="notes">
+    <div class="note kid"><h3>帶小孩、長輩</h3><ul>
+      <li>伊勢神宮<strong>不出借嬰兒車，也不能寄放</strong>。1.7 歲帶背巾，嬰兒車留在飯店。</li>
+      <li>內宮的參集殿有授乳室，各廁所都有尿布台。</li>
+      <li>水族館可以租嬰兒車，1 天 100 日圓，限 7–24 個月大。</li>
+    </ul></div>
+    <div class="note check"><h3>出發前再確認</h3><ul>
+      <li>新年期間參拜時間會不會調整</li>
+      <li>2027 年伊勢交通管制公告（2026 年是 12/31–1/25）</li>
+      <li>五十鈴川站到內宮、內宮到外宮的車程</li>
+      <li>近鉄新年期間有沒有加開班次</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 1/3 -->
+<section class="day" id="d3">
+  <div class="day-head">
+    <div class="date"><span class="md">1/3</span><span class="wd">週日</span></div>
+    <div class="head-text">
+      <h2>名古屋車站逛街，搬到榮，晚上會合</h2>
+      <div class="tags"><span class="pill who">A 組 → 晚上全員</span><span class="pill st-ok">輕鬆</span></div>
+    </div>
+  </div>
+  <p class="lead">先把行李放到新飯店再回來逛街，不用拖著行李走。</p>
+  <ol class="tl">
+    <li><time>09:45</time><div class="ev"><b>Washington 退房</b><p>退房時間是 <strong>10:00</strong>，比一般飯店早。</p></div></li>
+    <li class="move"><time>10:00</time><div class="ev">
+      <span class="ride"><span class="line" style="--c:var(--higashiyama)">地鐵東山線</span><span class="leg">名古屋 → 榮 · 4 分 · 210 日圓</span></span>
+      <p>出東側驗票口，跟著電梯指標走地下通道，可以直達中日大樓。</p></div></li>
+    <li><time>10:20</time><div class="ev"><b>Royal Park 寄放行李</b><p>入住前可以先寄放。</p></div></li>
+    <li class="move"><time>10:40</time><div class="ev">
+      <span class="ride"><span class="line" style="--c:var(--higashiyama)">地鐵東山線</span><span class="leg">榮 → 名古屋 · 4 分</span></span></div></li>
+    <li><time>11:00</time><div class="ev"><b>名古屋車站商圈逛街、午餐</b><p>高島屋同一棟的 Gate Tower Mall 1/3 營業 9:30–20:00。</p></div></li>
+    <li><time>15:00</time><div class="ev"><b>回榮，入住 Royal Park</b></div></li>
+    <li><time>晚上</time><div class="ev"><b>B 組抵達 <span class="pill tbd">航班待定</span></b>
+      <span class="ride"><span class="line" style="--c:var(--meitetsu)">名鉄 μSKY</span><span class="leg">機場 → 名鉄名古屋 · 29 分</span></span>
+      <span class="ride"><span class="line" style="--c:var(--higashiyama)">地鐵東山線</span><span class="leg">名古屋 → 榮 · 4 分</span></span>
+      <p>B 組 6 個人也可以包一台 9 人座接機車，最輕鬆。</p></div></li>
+  </ol>
+  <div class="notes">
+    <div class="note kid"><h3>帶小孩、長輩</h3><ul>
+      <li>榮站到飯店的地下通道 7:00–23:00 開放，有電梯，推嬰兒車、拖行李都可以。</li>
+      <li>Royal Park 的嬰兒床只給未滿 1 歲的寶寶。1.7 歲、4 歲跟大人睡同一張床，每位大人可帶 1 位小學以下的孩子同床，不收費。</li>
+    </ul></div>
+    <div class="note check"><h3>出發前再確認</h3><ul>
+      <li>高島屋百貨公司本身的新年營業日（同棟商場 1/1、1/2 休）</li>
+      <li>B 組班機時間</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 1/4 -->
+<section class="day" id="d4">
+  <div class="day-head">
+    <div class="date"><span class="md">1/4</span><span class="wd">週一</span></div>
+    <div class="head-text">
+      <h2>吉卜力公園一整天</h2>
+      <div class="tags"><span class="pill who">全員</span><span class="pill st-ok">輕鬆</span></div>
+    </div>
+  </div>
+  <p class="lead">交通很順，但園區很大、走路多。先去最遠的區，回程再逛離車站近的。</p>
+  <ol class="tl">
+    <li class="move"><time>09:00</time><div class="ev">
+      <span class="ride"><span class="line" style="--c:var(--higashiyama)">地鐵東山線</span><span class="leg">榮 → 藤が丘 · 23 分 · 310 日圓</span></span></div></li>
+    <li class="move"><time>09:30</time><div class="ev">
+      <span class="ride"><span class="line" style="--c:var(--linimo)">Linimo 磁浮</span><span class="leg">藤が丘 → 愛・地球博記念公園 · 13 分 · 400 日圓</span></span>
+      <p>大約每 8 分鐘一班，出站就是公園。</p></div></li>
+    <li><time>10:00</time><div class="ev"><b>吉卜力公園開園</b><p>平日 10:00–17:00。</p></div></li>
+    <li><time>17:00</time><div class="ev"><b>離園</b><p>原路回去。</p></div></li>
+    <li><time>18:00</time><div class="ev"><b>回到飯店</b></div></li>
+  </ol>
+  <div class="notes">
+    <div class="note kid"><h3>帶小孩、長輩</h3><ul>
+      <li>北口、西口可以<strong>免費</strong>借嬰兒車。</li>
+      <li>大部分建築物裡不能推嬰兒車，門口有停放區。</li>
+      <li>授乳室在「大倉庫」和「魔女之谷」。</li>
+      <li>園區裡面沒有置物櫃，東西盡量帶少。</li>
+      <li>各區之間走 400–1300 公尺，「どんどこ森」最遠，裡面有爬坡的小纜車。</li>
+    </ul></div>
+    <div class="note check"><h3>出發前再確認</h3><ul>
+      <li>官方營業日曆（目前是 2026/5/1 的版本，1/4 有開）</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 1/5 -->
+<section class="day" id="d5">
+  <div class="day-head">
+    <div class="date"><span class="md">1/5</span><span class="wd">週二</span></div>
+    <div class="head-text">
+      <h2>飛驒高山包車一日</h2>
+      <div class="tags"><span class="pill who">全員</span><span class="pill st-risk">有備案</span></div>
+    </div>
+  </div>
+  <p class="lead">以包車為主。1/4 晚上看雪況和路況，再決定去高山還是改走市區備案。</p>
+  <div class="tabs" role="tablist" data-tabs>
+    <button role="tab" id="t5a" aria-controls="p5a" aria-selected="true">主方案：包車去高山</button>
+    <button role="tab" id="t5b" aria-controls="p5b" aria-selected="false">備案：市區包車</button>
+  </div>
+  <div class="panel" id="p5a" data-label="主方案：包車去高山" role="tabpanel" aria-labelledby="t5a">
+    <ol class="tl">
+      <li class="move"><time>07:30</time><div class="ev">
+        <span class="ride"><span class="line" style="--c:var(--car)">包車 2 台</span><span class="leg">飯店 → 高山 · 約 2.5 小時，下雪會更久</span></span></div></li>
+      <li><time>10:00</time><div class="ev"><b>宮川朝市</b><p>冬天 8:00–12:00。下雨下雪時只剩約 10 攤，也會提早收，所以先去朝市。</p></div></li>
+      <li><time>11:15</time><div class="ev"><b>古街區（三之町）散步</b></div></li>
+      <li><time>12:30</time><div class="ev"><b>午餐：飛驒牛</b></div></li>
+      <li class="move"><time>14:30</time><div class="ev">
+        <span class="ride"><span class="line" style="--c:var(--car)">包車 2 台</span><span class="leg">高山 → 飯店</span></span>
+        <p>14:30 準時出發，不再延後。</p></div></li>
+      <li><time>17:30</time><div class="ev"><b>回到飯店</b><p>路況好約 17:30，下雪可能拖到 19:00 以後。</p></div></li>
+    </ol>
+    <div class="risk">
+      <h3>我評估的風險</h3>
+      <ul>
+        <li><strong>下雪封路</strong>：東海北陸道冬天會管制，2026/1/24 白鳥到美濃那段就封過。</li>
+        <li><strong>一台車坐不下</strong>：大型包車（Hiace）最多 9 人，11 人一定要 2 台。</li>
+        <li><strong>車上時間長</strong>：來回 5–6 小時，兩個小孩要坐很久；回程延誤就會超過 8–9 點的睡覺時間。</li>
+        <li><strong>費用高</strong>：每台價格要詢價。小巴士 10 小時 121,000 日圓起，但那是 200 公里內的價格，高山來回超過。</li>
+      </ul>
+      <p class="sub-h">調整建議</p>
+      <ol>
+        <li><strong>1/4 晚上 20:00 做決定</strong>：看 NEXCO 中日本即時路況和天氣預報，有大雪預報就改備案。</li>
+        <li><strong>訂車時一定要講</strong>：冬季輪胎加雪鏈、2 張兒童座椅（營業用車法律上可以不裝，但小孩坐這麼久還是要）。</li>
+        <li><strong>確認是正規營業用車</strong>（綠色車牌），不要找白牌車。白牌車不能合法載客，出事也沒有保障。</li>
+        <li><strong>分車</strong>：長輩和 4 歲一台，1.7 歲那家一台，每台都要有一個會用翻譯 App 跟司機溝通的大人。</li>
+        <li><strong>14:30 一定回程</strong>，朝市和古街逛不完也不延。</li>
+        <li><strong>另一個選項</strong>：JR 特急「ひだ」名古屋到高山約 2.5 小時，11 人坐同一班，不受雪地開車影響，小孩可以在車上走動。缺點是只能在高山市區走路逛。</li>
+      </ol>
+    </div>
+  </div>
+  <div class="panel" id="p5b" data-label="備案：市區包車" role="tabpanel" aria-labelledby="t5b" hidden>
+    <ol class="tl">
+      <li class="move"><time>09:00</time><div class="ev">
+        <span class="ride"><span class="line" style="--c:var(--car)">包車 2 台</span><span class="leg">飯店 → 名古屋城</span></span></div></li>
+      <li><time>09:30</time><div class="ev"><b>名古屋城</b><p>9:00–16:30，逛 1–1.5 小時。</p></div></li>
+      <li><time>11:30</time><div class="ev"><b>午餐</b></div></li>
+      <li class="move"><time>12:30</time><div class="ev">
+        <span class="ride"><span class="line" style="--c:var(--car)">包車 2 台</span><span class="leg">名古屋城 → 名古屋港水族館</span></span></div></li>
+      <li><time>13:00</time><div class="ev"><b>名古屋港水族館</b><p>冬天 9:30–17:00。這週的表演：海豚 13:00、15:30，虎鯨 14:30。</p></div></li>
+      <li><time>16:30</time><div class="ev"><b>回飯店</b><p>車上時間只有 1 小時左右。</p></div></li>
+    </ol>
+  </div>
+  <div class="notes">
+    <div class="note kid"><h3>帶小孩、長輩</h3><ul>
+      <li>高山 1 月很冷，大人小孩都要帶手套、毛帽、防滑鞋。</li>
+      <li>嬰兒車在雪地很難推，1.7 歲帶背巾。</li>
+    </ul></div>
+    <div class="note check"><h3>出發前再確認</h3><ul>
+      <li>2 台 9 人座包車的報價、能不能準備兒童座椅</li>
+      <li>名古屋到高山開車的實際時間（官方只寫了電車時間）</li>
+      <li>水族館 2027 年 1 月的日曆（照規則週二有開）</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 1/6 -->
+<section class="day" id="d6">
+  <div class="day-head">
+    <div class="date"><span class="md">1/6</span><span class="wd">週三</span></div>
+    <div class="head-text">
+      <h2>熱田神宮 + Lalaport</h2>
+      <div class="tags"><span class="pill who">全員</span><span class="pill st-ok">輕鬆</span></div>
+    </div>
+  </div>
+  <p class="lead">上午參拜，下午到商場逛街、放小孩去遊戲區，是比較放鬆的一天。</p>
+  <ol class="tl">
+    <li class="move"><time>09:30</time><div class="ev">
+      <span class="ride"><span class="line" style="--c:var(--meijo)">地鐵名城線</span><span class="leg">榮 → 神宮西 · 約 12 分</span></span></div></li>
+    <li><time>09:45</time><div class="ev"><b>熱田神宮（約 2 小時）</b></div></li>
+    <li class="move"><time>11:50</time><div class="ev">
+      <span class="ride"><span class="line" style="--c:var(--meijo)">地鐵名城線</span><span class="leg">神宮西 → 金山</span></span>
+      <span class="ride"><span class="line" style="--c:var(--meijo)">地鐵名港線</span><span class="leg">金山 → 港區役所 · 9 分 · 240 日圓</span></span>
+      <p>港區役所站 2 號出口，走 2 分鐘就到。</p></div></li>
+    <li><time>12:30</time><div class="ev"><b>Lalaport 名古屋港區（みなとアクルス）</b><p>平日 10:00–20:00。午餐、逛街。</p></div></li>
+    <li class="move"><time>18:00</time><div class="ev">
+      <span class="ride"><span class="line" style="--c:var(--meijo)">名港線＋名城線</span><span class="leg">港區役所 → 金山 → 榮 · 約 25 分</span></span></div></li>
+  </ol>
+  <div class="notes">
+    <div class="note kid"><h3>帶小孩、長輩</h3><ul>
+      <li>熱田神宮參道是細碎石，嬰兒車推起來會顛，1.7 歲可以改用背巾。</li>
+      <li>Lalaport 1 樓、2 樓都有嬰兒休息室（授乳室、尿布台）。</li>
+      <li>3 樓室內遊戲區 あそびパーク PLUS：平日 30 分 700 日圓，一日券 2,080 日圓（10:00–19:00）。</li>
+      <li>如果前幾天沒去水族館，從港區役所再坐 1 站、3 分鐘就到。</li>
+    </ul></div>
+    <div class="note check"><h3>出發前再確認</h3><ul>
+      <li>熱田神宮官網正在維護，參拜時間和設施資訊還查不到</li>
+      <li>榮到神宮西的確切時間</li>
+      <li>Lalaport 有沒有出借嬰兒車</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 1/7 -->
+<section class="day" id="d7">
+  <div class="day-head">
+    <div class="date"><span class="md">1/7</span><span class="wd">週四</span></div>
+    <div class="head-text">
+      <h2>名古屋車站商圈</h2>
+      <div class="tags"><span class="pill who">全員</span><span class="pill st-ok">輕鬆</span></div>
+    </div>
+  </div>
+  <p class="lead">先去產業技術紀念館，因為兒童體驗區要當天現場領號碼牌，先到先拿。</p>
+  <ol class="tl">
+    <li class="move"><time>07:30</time><div class="ev">
+      <span class="ride"><span class="line" style="--c:var(--higashiyama)">地鐵東山線</span><span class="leg">榮 → 名古屋 · 4 分</span></span></div></li>
+    <li><time>07:45</time><div class="ev"><b>柳橋中央市場吃早餐</b><p>1/7 有開市。店家大約開到上午 10:00。</p></div></li>
+    <li><time>09:30</time><div class="ev"><b>產業技術紀念館（トヨタ産業技術記念館）</b>
+      <p>9:30–17:00。大人 1,000 日圓，學齡前免費。一到就先領兒童體驗區「テクノランド」的號碼牌。</p></div></li>
+    <li><time>11:30</time><div class="ev"><b>走到隔壁的則武之森（ノリタケの森）</b>
+      <p>在園內的 Kiln 餐廳吃午餐（11:30–14:30）。手作館 10:00–17:00，商店 10:00–18:00。</p></div></li>
+    <li><time>14:30</time><div class="ev"><b>名古屋車站：高島屋 + 中部地方廣場 <span class="pill tbd">地點待定</span></b><p>高島屋 10:00–20:00。</p></div></li>
+    <li class="move"><time>18:00</time><div class="ev">
+      <span class="ride"><span class="line" style="--c:var(--higashiyama)">地鐵東山線</span><span class="leg">名古屋 → 榮 · 4 分</span></span></div></li>
+  </ol>
+  <div class="notes">
+    <div class="note kid"><h3>帶小孩、長輩</h3><ul>
+      <li>產業技術紀念館有嬰兒車可以借，館內有授乳室和尿布台。</li>
+      <li>則武之森手作館 1 樓有 2 台嬰兒車可以借，先到先用；授乳室在商店裡。</li>
+    </ul></div>
+    <div class="note check"><h3>出發前再確認</h3><ul>
+      <li>柳橋市場走到產業技術紀念館要多久</li>
+      <li>「中部地方廣場」是指哪個地方</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 1/8 -->
+<section class="day" id="d8">
+  <div class="day-head">
+    <div class="date"><span class="md">1/8</span><span class="wd">週五</span></div>
+    <div class="head-text">
+      <h2>大須逛街，下午去機場</h2>
+      <div class="tags"><span class="pill who">全員</span><span class="pill st-warn">要注意</span></div>
+    </div>
+  </div>
+  <p class="lead">最晚 17:10 要到星宇櫃台。下午先到機場寄放行李，再輕鬆逛。</p>
+  <ol class="tl">
+    <li><time>09:30</time><div class="ev"><b>Royal Park 退房，行李寄放在飯店</b><p>11:00 前退房，退房後當天可以寄放行李。</p></div></li>
+    <li class="move"><time>09:50</time><div class="ev">
+      <span class="ride"><span class="line" style="--c:var(--meijo)">地鐵名城線</span><span class="leg">榮 → 上前津 · 4 分 · 210 日圓</span></span></div></li>
+    <li><time>10:00</time><div class="ev"><b>大須商店街</b><p>各店營業時間不同，大約 10 點後陸續開門。在大須吃午餐。</p></div></li>
+    <li><time>12:45</time><div class="ev"><b>回飯店拿行李</b></div></li>
+    <li class="move"><time>13:30</time><div class="ev">
+      <span class="ride"><span class="line" style="--c:var(--car)">建議：包車 2 台</span><span class="leg">飯店 → 中部機場</span></span>
+      <p>一般計程車中區到機場一台 16,000 日圓加高速費，但一台只能坐 4 人。11 人加行李，叫 2 台 9 人座最方便（要預約）。</p>
+      <p>電車方案：東山線到名古屋站，換名鉄 μSKY 29 分（加 μ 券 450 日圓）。</p></div></li>
+    <li><time>14:30</time><div class="ev"><b>到機場，寄放行李</b><p>第 1 航廈有行李寄放，一件 550 日圓、大件 880 日圓。</p></div></li>
+    <li><time>14:45</time><div class="ev"><b>Flight of Dreams 飛機主題館 <span class="pill tbd">或 AEON 待定</span></b>
+      <p>免費入場，10:00–17:00。有 0–2 歲專區「ヒコーキの丘」，也有授乳室。</p>
+      <p>想改去 AEON Mall 常滑：名鉄坐 1 站到りんくう常滑，出站走 1 分鐘，10:00–21:00。兩個選一個就好。</p></div></li>
+    <li><time>17:10</time><div class="ev"><b>星宇航空報到（第 1 航廈）</b></div></li>
+    <li><time>19:40</time><div class="ev"><b>JX839 起飛</b><p>22:15 抵達桃園。</p></div></li>
+  </ol>
+  <div class="notes">
+    <div class="note kid"><h3>帶小孩、長輩</h3><ul>
+      <li>機場可以免費借嬰兒車，第 1 航廈幾乎每間廁所旁都有授乳室。</li>
+    </ul></div>
+    <div class="note check"><h3>出發前再確認</h3><ul>
+      <li>星宇的報到櫃台位置和開櫃時間（舊資料是起飛前 2.5 小時）</li>
+      <li>9 人座送機車的報價</li>
+      <li>下午去 Flight of Dreams 還是 AEON</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 待辦 -->
+<section class="block" id="todo">
+  <h2>出發前待辦</h2>
+  <ul class="todo">
+    <li><input type="checkbox" id="c1"><label for="c1"><span class="when">12/2 10:30</span>買 1/2 的近鉄特急指定席（搭車日前一個月同一天開賣）</label></li>
+    <li><input type="checkbox" id="c2"><label for="c2"><span class="when">12 月上旬</span>詢價 1/5 包車：2 台 9 人座、冬季輪胎加雪鏈、2 張兒童座椅、確認是營業用車</label></li>
+    <li><input type="checkbox" id="c3"><label for="c3"><span class="when">12 月上旬</span>預約 1/8 送機：2 台 9 人座，13:30 從飯店出發</label></li>
+    <li><input type="checkbox" id="c4"><label for="c4"><span class="when">12 月上旬</span>（可選）查 JR 特急「ひだ」票價和班次，當 1/5 的另一個選項</label></li>
+    <li><input type="checkbox" id="c5"><label for="c5"><span class="when">12 月中</span>查官方新公告：水族館 1 月日曆、高島屋新年營業、近鉄新年加開、熱田神宮官網</label></li>
+    <li><input type="checkbox" id="c6"><label for="c6"><span class="when">出發前一週</span>用乘換案內輸入實際日期，重查所有電車時刻；確認星宇報到時間</label></li>
+    <li><input type="checkbox" id="c7"><label for="c7"><span class="when">1/4 晚上</span>看 NEXCO 路況和天氣，決定 1/5 去高山還是走市區備案</label></li>
+    <li><input type="checkbox" id="c8"><label for="c8"><span class="when">待定</span>B 組班機、「中部地方廣場」地點、1/8 下午去 Flight of Dreams 還是 AEON</label></li>
+  </ul>
+  <p class="lead" style="font-size:13px">打勾只記在你自己的手機或電腦上，別人看不到。</p>
+</section>
+
+<!-- 緊急資訊 -->
+<section class="block" id="info">
+  <h2>飯店與機場</h2>
+  <div class="info">
+    <div class="card">
+      <h3>Washington R&amp;B 名古屋駅前</h3>
+      <p>1/1–1/3（A 組）｜入住 15:00、退房 10:00</p>
+      <div class="copy-row"><a class="copy" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Washington+Hotel+Nagoya+Ekimae">用 Google 地圖開啟</a></div>
+      <p>電話 <span class="num">052-564-4040</span></p>
+    </div>
+    <div class="card">
+      <h3>The Royal Park Hotel Iconic Nagoya</h3>
+      <p>1/3–1/8（全員）｜入住 15:00、退房 11:00</p>
+      <div class="copy-row"><a class="copy" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=The+Royal+Park+Hotel+Iconic+Nagoya">用 Google 地圖開啟</a></div>
+      <p>電話 <span class="num">052-269-1118</span></p>
+    </div>
+    <div class="card">
+      <h3>中部國際機場 第 1 航廈</h3>
+      <p>星宇航空 JX838／JX839。行李寄放在 2 樓入境大廳（7:00–22:00）和 3 樓出境大廳（6:30–21:30）。</p>
+    </div>
+  </div>
+  <p class="lead" style="font-size:13px">搭計程車時，用 Google 地圖打開飯店位置給司機看最快。</p>
+</section>
+
+<!-- 資料來源 -->
+<section class="block">
+  <details class="src">
+    <summary>資料來源</summary>
+    <ul>
+      <li><a href="https://www.meitetsu.co.jp/info/1286355_8009.html" target="_blank" rel="noopener">名鉄 年末年始時刻表公告</a>｜<a href="https://www.meitetsu.co.jp/train/ticket_fare/mu/mu_ticket/" target="_blank" rel="noopener">μ 券</a></li>
+      <li><a href="https://kintetsu-faq.dga.jp/faq_detail.html?id=428" target="_blank" rel="noopener">近鉄 特急券開賣時間</a></li>
+      <li><a href="https://www.isejingu.or.jp/first/beginner_visit.html" target="_blank" rel="noopener">伊勢神宮 參拜</a>｜<a href="https://www.isejingu.or.jp/qa/" target="_blank" rel="noopener">Q&amp;A</a>｜<a href="https://www.sanco.co.jp/krs/search/table?dep=7024&amp;arr=7351&amp;week=1" target="_blank" rel="noopener">三重交通 51 號</a>｜<a href="https://www.rakurakuise.jp/content/news.php?no=20251203174715" target="_blank" rel="noopener">伊勢交通管制</a></li>
+      <li><a href="https://www.nagoyajo.city.nagoya.jp/topics/2026/10/20261021_4939.html" target="_blank" rel="noopener">名古屋城 公告</a>｜<a href="https://nagoyaaqua.jp/faq/" target="_blank" rel="noopener">名古屋港水族館</a>｜<a href="https://nagoyaaqua.jp/news/news/7243/" target="_blank" rel="noopener">表演時間</a></li>
+      <li><a href="https://www.jr-tgm.com/informations/detail/706" target="_blank" rel="noopener">Gate Tower Mall 年末年始</a>｜<a href="https://www.marunaka-center.co.jp/schedule/" target="_blank" rel="noopener">柳橋市場 行事曆</a></li>
+      <li><a href="https://www.noritake.co.jp/mori/info/" target="_blank" rel="noopener">則武之森</a>｜<a href="https://www.tcmit.org/visit/openinghour/" target="_blank" rel="noopener">產業技術紀念館</a></li>
+      <li><a href="https://www.royalparkhotels.co.jp/ic/nagoya/about/faq/" target="_blank" rel="noopener">Royal Park FAQ</a>｜<a href="https://www.royalparkhotels.co.jp/ic/nagoya/about/access/" target="_blank" rel="noopener">交通</a>｜<a href="https://www.washingtonhotel.co.jp/rb/nagoya-ekimae/" target="_blank" rel="noopener">Washington R&amp;B</a></li>
+      <li><a href="https://ghibli-park.jp/calendar/" target="_blank" rel="noopener">吉卜力 營業日曆</a>｜<a href="https://ghibli-park.jp/guide/" target="_blank" rel="noopener">園區指南</a></li>
+      <li><a href="https://www.asaichi.net/information/index.html" target="_blank" rel="noopener">宮川朝市</a>｜<a href="https://www.c-nexco.co.jp/special/snow/" target="_blank" rel="noopener">NEXCO 冬季道路</a>｜<a href="https://www.meitaku.co.jp/hire/jumbo.html" target="_blank" rel="noopener">名鉄交通 9 人座包車</a>｜<a href="https://www.meitaku.co.jp/taxi/teigaku.html" target="_blank" rel="noopener">機場定額計程車</a>｜<a href="https://www.shachi-bus.co.jp/chatered/guide" target="_blank" rel="noopener">鯱巴士 包車</a></li>
+      <li><a href="https://laws.e-gov.go.jp/law/335CO0000000270" target="_blank" rel="noopener">道路交通法施行令（兒童座椅免除）</a></li>
+      <li><a href="https://mitsui-shopping-park.com/lalaport/minatoaquls/hour/" target="_blank" rel="noopener">Lalaport 營業時間</a>｜<a href="https://mitsui-shopping-park.com/lalaport/minatoaquls/service/baby.html" target="_blank" rel="noopener">嬰兒設施</a>｜<a href="https://bandainamco-am.co.jp/kids/asobiparkplus/loc/nagoyaminato.html" target="_blank" rel="noopener">あそびパーク PLUS</a></li>
+      <li><a href="https://www.centrair.jp/service/baggage-storage.html" target="_blank" rel="noopener">中部機場 行李寄放</a>｜<a href="https://www.centrair.jp/flight-of-dreams/" target="_blank" rel="noopener">Flight of Dreams</a>｜<a href="https://tokoname.aeonmall.jp/access" target="_blank" rel="noopener">AEON Mall 常滑</a></li>
+      <li>電車時刻：名鉄官方轉乘查詢、Jorudan（以 2027 年 1 月日期查詢）</li>
+    </ul>
+  </details>
+</section>
+
+<p class="foot">資料查詢日：2026/11/25｜行程 v2</p>
+</main>
+</div>
+
+<script>
+(function(){
+  // 方案切換
+  document.querySelectorAll('[data-tabs]').forEach(function(group){
+    var btns = group.querySelectorAll('[role="tab"]');
+    btns.forEach(function(b){
+      b.addEventListener('click', function(){
+        btns.forEach(function(x){
+          var on = x === b;
+          x.setAttribute('aria-selected', on ? 'true' : 'false');
+          var p = document.getElementById(x.getAttribute('aria-controls'));
+          if (p) p.hidden = !on;
+        });
+      });
+    });
+  });
+
+  // 待辦打勾（只存在這台裝置）
+  var KEY = 'nagoya-trip-todo';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  document.querySelectorAll('.todo input[type="checkbox"]').forEach(function(cb){
+    cb.checked = !!saved[cb.id];
+    cb.addEventListener('change', function(){
+      saved[cb.id] = cb.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+
+  // 複製地址
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var el = document.getElementById(btn.getAttribute('data-copy'));
+      if (!el) return;
+      var text = el.textContent;
+      var done = function(){ btn.textContent = '已複製'; setTimeout(function(){ btn.textContent = '複製'; }, 1500); };
+      var fallback = function(){
+        var r = document.createRange(); r.selectNodeContents(el);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        btn.textContent = '已選取，請手動複製';
+        setTimeout(function(){ btn.textContent = '複製'; }, 2000);
+      };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, fallback);
+        } else { fallback(); }
+      } catch (e) { fallback(); }
+    });
+  });
+
+  // 日期列高亮目前這一天
+  var links = Array.prototype.slice.call(document.querySelectorAll('.days a'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id); });
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('.day, #todo').forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
+
+</body>
+</html>
