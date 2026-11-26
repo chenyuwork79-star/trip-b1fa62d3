@@ -121,11 +121,29 @@ main{display:grid;gap:20px;padding-top:20px}
 .note.check li,.note.check p{color:var(--check-ink)}
 .note li+li{margin-top:2px}
 
+/* 餐廳 */
+.meals{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:12px;min-width:0}
+.meals h3{font-size:14px;font-weight:900}
+.meal{display:grid;grid-template-columns:44px 1fr;gap:10px}
+.meal+.meal{border-top:1px dashed var(--line);padding-top:12px}
+.meal .when{font-size:13px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:6px;text-align:center;align-self:start;line-height:1.8}
+.meal .mb{display:grid;gap:2px;min-width:0}
+.meal .nm{font-weight:700;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.meal .meta,.meal .alt{font-size:13px;color:var(--muted)}
+.meal .baby{font-size:13px}
+.meal .baby b,.meal .alt b{font-weight:700;margin-right:6px}
+.meal .baby b{color:var(--ok)}
+.say{background:var(--accent-soft);border-radius:10px;padding:12px 14px;font-size:14px;display:grid;gap:6px}
+.say h3{font-size:14px;font-weight:900;color:var(--accent)}
+.say .ja{font-weight:500;overflow-wrap:anywhere}
+.say .zh{font-size:13px;color:var(--muted)}
+
 /* 方案切換 */
 .tabs{display:flex;gap:6px;flex-wrap:wrap}
 .tabs button{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:8px;padding:6px 14px;cursor:pointer}
 .tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
 .panel{display:grid;gap:16px}
+.panel[hidden]{display:none}
 .risk{border:1px solid var(--risk);border-radius:10px;padding:14px 16px;display:grid;gap:10px;background:var(--risk-soft)}
 .risk h3{font-size:15px;color:var(--risk);font-weight:900}
 .risk ol,.risk ul{margin:0;padding-left:1.3em;font-size:14px}
@@ -172,7 +190,7 @@ details.src ul{margin-top:10px;font-size:14px;display:grid;gap:4px;overflow-wrap
   .day>*+*{margin-top:14px}
   .risk>*+*{margin-top:8px}
   .day{break-inside:auto!important}
-  .risk,.notes,.tl li,.panel[data-label]::before{break-inside:avoid}
+  .risk,.notes,.tl li,.meal,.panel[data-label]::before{break-inside:avoid}
   .panel[data-label]::before{break-after:avoid}
   .days,.tabs,.copy{display:none!important}
   .panel[hidden]{display:grid!important}
@@ -257,14 +275,22 @@ details.src ul{margin-top:10px;font-size:14px;display:grid;gap:4px;overflow-wrap
     <li><time>20:06</time><div class="ev"><b>抵達名鉄名古屋站</b>
       <span class="ride"><span class="line" style="--c:var(--walk)">步行</span><span class="leg">到飯店約 10 分</span></span></div></li>
     <li><time>20:20</time><div class="ev"><b>入住 Washington R&amp;B 名古屋駅前</b></div></li>
+    <li><time>20:35</time><div class="ev"><b>晚餐：松玄（JR Gate Tower 12 樓）</b><p>最後點餐 21:00，來不及就改江南（點到 21:30）。</p></div></li>
   </ol>
+    <div class="meals"><h3>吃什麼</h3>
+      <div class="meal"><span class="when">晚餐</span><div class="mb">
+        <p class="nm"><a href="https://tabelog.com/aichi/A2301/A230101/23063253/" target="_blank" rel="noopener">松玄 名古屋JRゲートタワー</a> <span class="pill st-warn">要訂位</span></p>
+        <p class="meta">蕎麥麵 · 食べログ 3.44 · 每人 2–3 千 · 36 席 · 17:00–22:00</p>
+        <p class="baby"><b>1.7 歲</b>兒童蕎麥湯麵 600 円</p>
+        <p class="alt"><b>備選</b>江南 JRセントラルタワーズ店（名古屋拉麵 3.63，28 席，不能訂）</p></div></div>
+    </div>
   <div class="notes">
     <div class="note kid"><h3>帶小孩、長輩</h3><ul>
-      <li>元旦晚上很多餐廳沒開，晚餐在機場吃，或在便利商店買回飯店。</li>
+      <li>元旦很多餐廳沒開。訂位時先問 1/1 有沒有營業，兩家都沒開就在便利商店買回飯店。</li>
       <li>1/1–1/3 電車照週末假日班表行駛。</li>
     </ul></div>
     <div class="note check"><h3>出發前再確認</h3><ul>
-      <li>機場 1/1 晚上有哪些餐廳營業（官方還沒公告）</li>
+      <li>松玄、江南 1/1 晚上有沒有營業（還沒公告）</li>
       <li>名鉄機場到名古屋的基本車票價格</li>
     </ul></div>
   </div>
@@ -292,7 +318,7 @@ details.src ul{margin-top:10px;font-size:14px;display:grid;gap:4px;overflow-wrap
       <li><time>09:12</time><div class="ev"><b>抵達五十鈴川站</b>
         <span class="ride"><span class="line" style="--c:var(--bus)">公車／計程車</span><span class="leg">到內宮</span></span></div></li>
       <li><time>09:30</time><div class="ev"><b>內宮參拜</b><p>1 月參拜時間平常是 5:00–18:00。</p></div></li>
-      <li><time>11:30</time><div class="ev"><b>托福橫丁（おかげ横丁）吃午餐、逛街</b></div></li>
+      <li><time>11:30</time><div class="ev"><b>午餐：とうふや，再逛托福橫丁（おかげ横丁）</b><p>巴士站「浦田町」下車走 3 分。</p></div></li>
       <li class="move"><time>13:00</time><div class="ev">
         <span class="ride"><span class="line" style="--c:var(--bus)">三重交通 51 號</span><span class="leg">內宮 → 外宮 · 520 日圓</span></span></div></li>
       <li><time>13:30</time><div class="ev"><b>外宮參拜</b>
@@ -301,18 +327,39 @@ details.src ul{margin-top:10px;font-size:14px;display:grid;gap:4px;overflow-wrap
         <span class="ride"><span class="line" style="--c:var(--kintetsu)">近鉄特急</span><span class="leg">伊勢市 → 近鉄名古屋 · 16:17 到</span></span></div></li>
       <li><time>16:45</time><div class="ev"><b>回到飯店休息</b></div></li>
     </ol>
+    <div class="meals"><h3>吃什麼</h3>
+      <div class="meal"><span class="when">午餐</span><div class="mb">
+        <p class="nm"><a href="https://tabelog.com/mie/A2403/A240301/24001062/" target="_blank" rel="noopener">とうふとあなご料理 とうふや</a> <span class="pill st-warn">要訂位</span></p>
+        <p class="meta">豆腐、星鰻料理 · 食べログ 3.51 · 每人 1–2 千 · 57 席，有和室 · 嬰兒車可進</p>
+        <p class="baby"><b>1.7 歲</b>兒童套餐 750 円、寄せ豆腐 470 円</p>
+        <p class="alt"><b>備選</b>ふくすけ（伊勢烏龍麵 3.59，在托福橫丁裡，麵很軟寶寶也能吃，不能訂要排隊）</p></div></div>
+    </div>
   </div>
   <div class="panel" id="p2b" data-label="備案：留在名古屋" role="tabpanel" aria-labelledby="t2b" hidden>
     <ol class="tl">
       <li><time>09:30</time><div class="ev"><b>名古屋城</b><p>1/2 是新年第一天開門，9:00–16:30，逛 1–1.5 小時。從名古屋站搭計程車最省事。</p></div></li>
-      <li><time>11:30</time><div class="ev"><b>午餐</b></div></li>
+      <li><time>11:30</time><div class="ev"><b>午餐：徳川忠兵衛（金シャチ横丁）</b></div></li>
       <li class="move"><time>12:45</time><div class="ev">
         <span class="ride"><span class="line" style="--c:var(--meijo)">地鐵名城線</span><span class="leg">到金山</span></span>
         <span class="ride"><span class="line" style="--c:var(--meijo)">地鐵名港線</span><span class="leg">金山 → 名古屋港 · 約 12 分</span></span></div></li>
       <li><time>13:30</time><div class="ev"><b>名古屋港水族館</b><p>新年照常開放，冬天 9:30–17:00。海豚表演 14:30、16:00。全館逛完約 2–3 小時。</p></div></li>
       <li><time>17:00</time><div class="ev"><b>回飯店</b></div></li>
     </ol>
+    <div class="meals"><h3>吃什麼</h3>
+      <div class="meal"><span class="when">午餐</span><div class="mb">
+        <p class="nm"><a href="https://tabelog.com/aichi/A2301/A230103/23066961/" target="_blank" rel="noopener">尾張蕎麦と天丼 徳川忠兵衛</a> <span class="pill st-warn">要訂位</span></p>
+        <p class="meta">蕎麥麵 · 食べログ 3.40 · 每人 1–2 千 · 28 席 · 名古屋城旁</p>
+        <p class="baby"><b>1.7 歲</b>兒童御膳 1,280 円</p>
+        <p class="alt"><b>備選</b>谷屋（蕎麥 3.58，40 席，不能訂）</p></div></div>
+    </div>
   </div>
+    <div class="meals"><h3>兩個方案共用的晚餐</h3>
+      <div class="meal"><span class="when">晚餐</span><div class="mb">
+        <p class="nm"><a href="https://tabelog.com/aichi/A2301/A230101/23076558/" target="_blank" rel="noopener">ヒモノ照ラス ユニモール店</a> <span class="pill st-warn">要訂位</span></p>
+        <p class="meta">烤魚定食 · 食べログ 3.46 · 每人 2–3 千 · 38 席 · 名古屋站地下街，兩個方案都在這裡吃</p>
+        <p class="baby"><b>1.7 歲</b>烤魚 980 円配白飯</p>
+        <p class="alt"><b>備選</b>ひつまぶし 稲生 エスカ店（鰻魚 3.50，週末不收 5 人訂位，要排隊）</p></div></div>
+    </div>
   <div class="notes">
     <div class="note kid"><h3>帶小孩、長輩</h3><ul>
       <li>伊勢神宮<strong>不出借嬰兒車，也不能寄放</strong>。1.7 歲帶背巾，嬰兒車留在飯店。</li>
@@ -348,11 +395,24 @@ details.src ul{margin-top:10px;font-size:14px;display:grid;gap:4px;overflow-wrap
       <span class="ride"><span class="line" style="--c:var(--higashiyama)">地鐵東山線</span><span class="leg">榮 → 名古屋 · 4 分</span></span></div></li>
     <li><time>11:00</time><div class="ev"><b>名古屋車站商圈逛街、午餐</b><p>高島屋同一棟的 Gate Tower Mall 1/3 營業 9:30–20:00。</p></div></li>
     <li><time>15:00</time><div class="ev"><b>回榮，入住 Royal Park</b></div></li>
+    <li><time>19:00</time><div class="ev"><b>晚餐：世界の山ちゃん 本店</b><p>開到 23:15，B 組晚到可以直接過來會合。</p></div></li>
     <li><time>晚上</time><div class="ev"><b>B 組抵達 <span class="pill tbd">航班待定</span></b>
       <span class="ride"><span class="line" style="--c:var(--meitetsu)">名鉄 μSKY</span><span class="leg">機場 → 名鉄名古屋 · 29 分</span></span>
       <span class="ride"><span class="line" style="--c:var(--higashiyama)">地鐵東山線</span><span class="leg">名古屋 → 榮 · 4 分</span></span>
       <p>B 組 6 個人也可以包一台 9 人座接機車，最輕鬆。</p></div></li>
   </ol>
+    <div class="meals"><h3>吃什麼</h3>
+      <div class="meal"><span class="when">午餐</span><div class="mb">
+        <p class="nm"><a href="https://tabelog.com/aichi/A2301/A230101/23079423/" target="_blank" rel="noopener">棊子麺茶寮 いしこん</a></p>
+        <p class="meta">寬麵（きしめん）· 食べログ 3.59 · 每人 2–3 千 · 20 席 · 嬰兒車可進 · Midland Square B1 · A 組 5 人</p>
+        <p class="baby"><b>1.7 歲</b>寬麵湯麵（一碗 1,700 円，偏貴）</p>
+        <p class="alt"><b>備選</b>きしめん よしだ エスカ店（寬麵 3.49，1 千內，49 席；寬麵附小碗飯 750 円）</p></div></div>
+      <div class="meal"><span class="when">晚餐</span><div class="mb">
+        <p class="nm"><a href="https://tabelog.com/aichi/A2301/A230103/23000264/" target="_blank" rel="noopener">世界の山ちゃん 本店</a></p>
+        <p class="meta">手羽先 · 食べログ 3.39 · 每人 3–4 千（略超）· 144 席，有和室 · 不能訂，位子很多 · 全員 11 人</p>
+        <p class="baby"><b>1.7 歲</b>白飯、玉子燒、雜炊</p>
+        <p class="alt"><b>備選</b>星が丘製麺所 久屋大通店（寬麵 3.52，可訂到 20 人）</p></div></div>
+    </div>
   <div class="notes">
     <div class="note kid"><h3>帶小孩、長輩</h3><ul>
       <li>榮站到飯店的地下通道 7:00–23:00 開放，有電梯，推嬰兒車、拖行李都可以。</li>
@@ -384,7 +444,20 @@ details.src ul{margin-top:10px;font-size:14px;display:grid;gap:4px;overflow-wrap
     <li><time>10:00</time><div class="ev"><b>吉卜力公園開園</b><p>平日 10:00–17:00。</p></div></li>
     <li><time>17:00</time><div class="ev"><b>離園</b><p>原路回去。</p></div></li>
     <li><time>18:00</time><div class="ev"><b>回到飯店</b></div></li>
+    <li><time>18:15</time><div class="ev"><b>晚餐：ホームズパスタ（Lachic，飯店走 3 分）</b></div></li>
   </ol>
+    <div class="meals"><h3>吃什麼</h3>
+      <div class="meal"><span class="when">午餐</span><div class="mb">
+        <p class="nm"><a href="https://tabelog.com/aichi/A2303/A230302/23083016/" target="_blank" rel="noopener">ロタンダ風ヶ丘 北口カフェテリア</a></p>
+        <p class="meta">園區餐廳 · 食べログ 3.37 · 每人 1.4–1.9 千 · 100 席 · 在北口，不用門票 · 不能訂</p>
+        <p class="baby"><b>1.7 歲</b>有兒童餐（內容未確認）。園區內不能吃自己帶的食物</p>
+        <p class="alt"><b>備選</b>大陸横断飛行（3.49，在大倉庫裡）</p></div></div>
+      <div class="meal"><span class="when">晚餐</span><div class="mb">
+        <p class="nm"><a href="https://tabelog.com/aichi/A2301/A230103/23092549/" target="_blank" rel="noopener">ホームズパスタ 名古屋栄ラシック店</a> <span class="pill st-warn">要訂位</span></p>
+        <p class="meta">湯義大利麵 · 食べログ 3.49 · 每人 2–3 千 · 53 席 · 上菜快，適合累的晚上</p>
+        <p class="baby"><b>1.7 歲</b>菜單沒有確定適合的品項，現場問；瑪格麗特披薩 1,480 円可以分著吃</p>
+        <p class="alt"><b>備選</b>星が丘製麺所 久屋大通店</p></div></div>
+    </div>
   <div class="notes">
     <div class="note kid"><h3>帶小孩、長輩</h3><ul>
       <li>北口、西口可以<strong>免費</strong>借嬰兒車。</li>
@@ -419,7 +492,7 @@ details.src ul{margin-top:10px;font-size:14px;display:grid;gap:4px;overflow-wrap
         <span class="ride"><span class="line" style="--c:var(--car)">包車 2 台</span><span class="leg">飯店 → 高山 · 約 2.5 小時，下雪會更久</span></span></div></li>
       <li><time>10:00</time><div class="ev"><b>宮川朝市</b><p>冬天 8:00–12:00。下雨下雪時只剩約 10 攤，也會提早收，所以先去朝市。</p></div></li>
       <li><time>11:15</time><div class="ev"><b>古街區（三之町）散步</b></div></li>
-      <li><time>12:30</time><div class="ev"><b>午餐：飛驒牛</b></div></li>
+      <li><time>12:30</time><div class="ev"><b>午餐：緑亭</b><p>離古街區有一段路，坐包車過去。</p></div></li>
       <li class="move"><time>14:30</time><div class="ev">
         <span class="ride"><span class="line" style="--c:var(--car)">包車 2 台</span><span class="leg">高山 → 飯店</span></span>
         <p>14:30 準時出發，不再延後。</p></div></li>
@@ -443,28 +516,51 @@ details.src ul{margin-top:10px;font-size:14px;display:grid;gap:4px;overflow-wrap
         <li><strong>另一個選項</strong>：JR 特急「ひだ」名古屋到高山約 2.5 小時，11 人坐同一班，不受雪地開車影響，小孩可以在車上走動。缺點是只能在高山市區走路逛。</li>
       </ol>
     </div>
+    <div class="meals"><h3>吃什麼</h3>
+      <div class="meal"><span class="when">午餐</span><div class="mb">
+        <p class="nm"><a href="https://tabelog.com/gifu/A2104/A210401/21001779/" target="_blank" rel="noopener">緑亭</a> <span class="pill st-warn">要訂位</span></p>
+        <p class="meta">日本料理（飛驒牛、朴葉味噌）· 食べログ 3.54 · 午餐每人 2–3 千 · 222 席，有和式座位 · 嬰兒車可進 · 過年可能不收訂位，但位子很多</p>
+        <p class="baby"><b>1.7 歲</b>兒童餐「わらべ」1,210 円（烏龍麵、飯糰、味噌湯；附的炸蝦挑掉）</p>
+        <p class="alt"><b>備選</b>国八食堂（3.67，烏龍麵 450 円、白飯 190 円，有繪本，不能訂，52 席）。再不行：宮川中華そば、ざる蕎麦せと、梗絲</p></div></div>
+    </div>
   </div>
   <div class="panel" id="p5b" data-label="備案：市區包車" role="tabpanel" aria-labelledby="t5b" hidden>
     <ol class="tl">
       <li class="move"><time>09:00</time><div class="ev">
         <span class="ride"><span class="line" style="--c:var(--car)">包車 2 台</span><span class="leg">飯店 → 名古屋城</span></span></div></li>
       <li><time>09:30</time><div class="ev"><b>名古屋城</b><p>9:00–16:30，逛 1–1.5 小時。</p></div></li>
-      <li><time>11:30</time><div class="ev"><b>午餐</b></div></li>
+      <li><time>11:30</time><div class="ev"><b>午餐：徳川忠兵衛（金シャチ横丁）</b></div></li>
       <li class="move"><time>12:30</time><div class="ev">
         <span class="ride"><span class="line" style="--c:var(--car)">包車 2 台</span><span class="leg">名古屋城 → 名古屋港水族館</span></span></div></li>
       <li><time>13:00</time><div class="ev"><b>名古屋港水族館</b><p>冬天 9:30–17:00。這週的表演：海豚 13:00、15:30，虎鯨 14:30。</p></div></li>
       <li><time>16:30</time><div class="ev"><b>回飯店</b><p>車上時間只有 1 小時左右。</p></div></li>
     </ol>
+    <div class="meals"><h3>吃什麼</h3>
+      <div class="meal"><span class="when">午餐</span><div class="mb">
+        <p class="nm"><a href="https://tabelog.com/aichi/A2301/A230103/23066961/" target="_blank" rel="noopener">尾張蕎麦と天丼 徳川忠兵衛</a> <span class="pill st-warn">要訂位</span></p>
+        <p class="meta">蕎麥麵 · 食べログ 3.40 · 每人 1–2 千 · 28 席，11 人要分桌</p>
+        <p class="baby"><b>1.7 歲</b>兒童御膳 1,280 円</p>
+        <p class="alt"><b>備選</b>谷屋（蕎麥 3.58，40 席，不能訂）</p></div></div>
+    </div>
   </div>
+    <div class="meals"><h3>兩個方案共用的晚餐</h3>
+      <div class="meal"><span class="when">晚餐</span><div class="mb">
+        <p class="nm"><a href="https://tabelog.com/aichi/A2301/A230103/23081712/" target="_blank" rel="noopener">星が丘製麺所 久屋大通店</a> <span class="pill st-warn">要訂位</span></p>
+        <p class="meta">寬麵（きしめん）· 食べログ 3.52 · 每人 2–3 千 · 35 席，可訂到 20 人 · 嬰兒車可進 · 最後點餐 20:30</p>
+        <p class="baby"><b>1.7 歲</b>寬麵 840 円</p>
+        <p class="alt"><b>備選</b>山本屋 桜通大津店（味噌煮込烏龍麵 3.44，開到 22:00；從高山回來太晚就改這家）</p></div></div>
+    </div>
   <div class="notes">
     <div class="note kid"><h3>帶小孩、長輩</h3><ul>
       <li>高山 1 月很冷，大人小孩都要帶手套、毛帽、防滑鞋。</li>
       <li>嬰兒車在雪地很難推，1.7 歲帶背巾。</li>
+      <li>高山的店都沒寫能不能自帶寶寶食物，訂位時順便問；保險起見帶飯糰、香蕉。</li>
     </ul></div>
     <div class="note check"><h3>出發前再確認</h3><ul>
       <li>2 台 9 人座包車的報價、能不能準備兒童座椅</li>
       <li>名古屋到高山開車的實際時間（官方只寫了電車時間）</li>
       <li>水族館 2027 年 1 月的日曆（照規則週二有開）</li>
+      <li>緑亭 1/5 有沒有營業、收不收 11 人訂位</li>
     </ul></div>
   </div>
 </section>
@@ -483,14 +579,28 @@ details.src ul{margin-top:10px;font-size:14px;display:grid;gap:4px;overflow-wrap
     <li class="move"><time>09:30</time><div class="ev">
       <span class="ride"><span class="line" style="--c:var(--meijo)">地鐵名城線</span><span class="leg">榮 → 神宮西 · 約 12 分</span></span></div></li>
     <li><time>09:45</time><div class="ev"><b>熱田神宮（約 2 小時）</b></div></li>
-    <li class="move"><time>11:50</time><div class="ev">
-      <span class="ride"><span class="line" style="--c:var(--meijo)">地鐵名城線</span><span class="leg">神宮西 → 金山</span></span>
-      <span class="ride"><span class="line" style="--c:var(--meijo)">地鐵名港線</span><span class="leg">金山 → 港區役所 · 9 分 · 240 日圓</span></span>
+    <li><time>11:45</time><div class="ev"><b>午餐：もちつもたれつ</b><p>從神宮東側出去，名鉄神宮前站旁。</p></div></li>
+    <li class="move"><time>13:00</time><div class="ev">
+      <span class="ride"><span class="line" style="--c:var(--meitetsu)">名鉄</span><span class="leg">神宮前 → 金山</span></span>
+      <span class="ride"><span class="line" style="--c:var(--meijo)">地鐵名港線</span><span class="leg">金山 → 港區役所 · 9 分</span></span>
       <p>港區役所站 2 號出口，走 2 分鐘就到。</p></div></li>
-    <li><time>12:30</time><div class="ev"><b>Lalaport 名古屋港區（みなとアクルス）</b><p>平日 10:00–20:00。午餐、逛街。</p></div></li>
+    <li><time>13:30</time><div class="ev"><b>Lalaport 名古屋港區（みなとアクルス）</b><p>平日 10:00–20:00。逛街、放小孩去遊戲區。</p></div></li>
     <li class="move"><time>18:00</time><div class="ev">
-      <span class="ride"><span class="line" style="--c:var(--meijo)">名港線＋名城線</span><span class="leg">港區役所 → 金山 → 榮 · 約 25 分</span></span></div></li>
+      <span class="ride"><span class="line" style="--c:var(--meijo)">名港線＋名城線</span><span class="leg">港區役所 → 金山 → 矢場町 · 約 20 分</span></span></div></li>
+    <li><time>18:30</time><div class="ev"><b>晚餐：千琇（矢場町站旁）</b><p>吃完坐名城線 1 站回榮，或走回飯店。</p></div></li>
   </ol>
+    <div class="meals"><h3>吃什麼</h3>
+      <div class="meal"><span class="when">午餐</span><div class="mb">
+        <p class="nm"><a href="https://tabelog.com/aichi/A2301/A230112/23087292/" target="_blank" rel="noopener">もちつもたれつ</a> <span class="pill st-warn">要訂位</span></p>
+        <p class="meta">蒸籠定食 · 食べログ 3.48 · 每人 1–2 千 · 40 席 · 有兒童餐 · 嬰兒車可進</p>
+        <p class="baby"><b>1.7 歲</b>蒸蔬菜、兒童餐（年糕容易噎到，不要給 1.7 歲）</p>
+        <p class="alt"><b>備選</b>Lalaport 3 樓美食街「田中そば店」（拉麵 3.47）</p></div></div>
+      <div class="meal"><span class="when">晚餐</span><div class="mb">
+        <p class="nm"><a href="https://tabelog.com/aichi/A2301/A230103/23083109/" target="_blank" rel="noopener">香港飲茶点心 千琇</a> <span class="pill st-warn">要訂位</span></p>
+        <p class="meta">港式點心 · 食べログ 3.49 · 106 席，有 6 人、8 人包廂 · 嬰兒車可進 · 店家寫每人 1–2 千，但評論實際花 4–5 千，點菜要控制</p>
+        <p class="baby"><b>1.7 歲</b>蝦餃 690 円等蒸點心（糯米雞要切小口）</p>
+        <p class="alt"><b>備選</b>ステーキハウス ふくわか（牛排、洋食 3.49，40 席，可訂）</p></div></div>
+    </div>
   <div class="notes">
     <div class="note kid"><h3>帶小孩、長輩</h3><ul>
       <li>熱田神宮參道是細碎石，嬰兒車推起來會顛，1.7 歲可以改用背巾。</li>
@@ -502,6 +612,7 @@ details.src ul{margin-top:10px;font-size:14px;display:grid;gap:4px;overflow-wrap
       <li>熱田神宮官網正在維護，參拜時間和設施資訊還查不到</li>
       <li>榮到神宮西的確切時間</li>
       <li>Lalaport 有沒有出借嬰兒車</li>
+      <li>千琇有沒有平價的團體套餐</li>
     </ul></div>
   </div>
 </section>
@@ -517,17 +628,36 @@ details.src ul{margin-top:10px;font-size:14px;display:grid;gap:4px;overflow-wrap
   </div>
   <p class="lead">先去產業技術紀念館，因為兒童體驗區要當天現場領號碼牌，先到先拿。</p>
   <ol class="tl">
-    <li class="move"><time>07:30</time><div class="ev">
+    <li class="move"><time>07:45</time><div class="ev">
       <span class="ride"><span class="line" style="--c:var(--higashiyama)">地鐵東山線</span><span class="leg">榮 → 名古屋 · 4 分</span></span></div></li>
-    <li><time>07:45</time><div class="ev"><b>柳橋中央市場吃早餐</b><p>1/7 有開市。店家大約開到上午 10:00。</p></div></li>
+    <li><time>08:00</time><div class="ev"><b>早餐：天むす処けしき（柳橋一帶）</b><p>8:00 開店。吃完可以順路逛柳橋中央市場（1/7 有開市，店家大約開到 10:00）。</p></div></li>
     <li><time>09:30</time><div class="ev"><b>產業技術紀念館（トヨタ産業技術記念館）</b>
       <p>9:30–17:00。大人 1,000 日圓，學齡前免費。一到就先領兒童體驗區「テクノランド」的號碼牌。</p></div></li>
-    <li><time>11:30</time><div class="ev"><b>走到隔壁的則武之森（ノリタケの森）</b>
-      <p>在園內的 Kiln 餐廳吃午餐（11:30–14:30）。手作館 10:00–17:00，商店 10:00–18:00。</p></div></li>
+    <li><time>11:30</time><div class="ev"><b>午餐：館內的ブリックエイジ</b></div></li>
+    <li><time>12:30</time><div class="ev"><b>走到隔壁的則武之森（ノリタケの森）</b>
+      <p>手作館 10:00–17:00，商店 10:00–18:00。</p></div></li>
     <li><time>14:30</time><div class="ev"><b>名古屋車站：高島屋 + 中部地方廣場 <span class="pill tbd">地點待定</span></b><p>高島屋 10:00–20:00。</p></div></li>
-    <li class="move"><time>18:00</time><div class="ev">
+    <li><time>17:30</time><div class="ev"><b>晚餐：山本屋本店 名古屋駅前店</b></div></li>
+    <li class="move"><time>19:00</time><div class="ev">
       <span class="ride"><span class="line" style="--c:var(--higashiyama)">地鐵東山線</span><span class="leg">名古屋 → 榮 · 4 分</span></span></div></li>
   </ol>
+    <div class="meals"><h3>吃什麼</h3>
+      <div class="meal"><span class="when">早餐</span><div class="mb">
+        <p class="nm"><a href="https://tabelog.com/aichi/A2301/A230101/23087668/" target="_blank" rel="noopener">天むす処けしき. 名古屋本店</a> <span class="pill st-warn">要訂位</span></p>
+        <p class="meta">炸蝦飯糰 · 食べログ 3.54 · 每人 1–2 千 · 只有 13 席，要打電話包場（20 人以內）· 嬰兒車可進</p>
+        <p class="baby"><b>1.7 歲</b>兒童餐、烏龍麵</p>
+        <p class="alt"><b>備選</b>コーヒーハウス かこ 花車本店（喫茶店早餐 3.73，7:00 開，18 席，不能訂，要分批坐）</p></div></div>
+      <div class="meal"><span class="when">午餐</span><div class="mb">
+        <p class="nm"><a href="https://tabelog.com/aichi/A2301/A230101/23008402/" target="_blank" rel="noopener">ブリックエイジ</a> <span class="pill st-warn">要訂位</span></p>
+        <p class="meta">紀念館內的洋食餐廳 · 食べログ 3.42 · 每人 1–2 千 · 80 席 · 10 人以上要提前 4 個營業日打電話，從團體菜單選</p>
+        <p class="baby"><b>1.7 歲</b>有兒童餐（品名未確認），館內有授乳室</p>
+        <p class="alt"><b>備選</b>雅じゃぽ AEON 則武新町店（3.47，65 席，有包廂，嬰兒車可進）</p></div></div>
+      <div class="meal"><span class="when">晚餐</span><div class="mb">
+        <p class="nm"><a href="https://tabelog.com/aichi/A2301/A230101/23000122/" target="_blank" rel="noopener">山本屋本店 名古屋駅前店</a> <span class="pill st-warn">要訂位</span></p>
+        <p class="meta">味噌煮込烏龍麵 · 食べログ 3.39 · 每人 2–3 千 · 52 席，有 4–6 人半包廂 · 平日可訂</p>
+        <p class="baby"><b>1.7 歲</b>菜單未確認，味噌湯底偏鹹，寶寶可以點白飯</p>
+        <p class="alt"><b>備選</b>山本屋本店 JR名古屋駅店（3.43，有兒童半份麵，不能訂）</p></div></div>
+    </div>
   <div class="notes">
     <div class="note kid"><h3>帶小孩、長輩</h3><ul>
       <li>產業技術紀念館有嬰兒車可以借，館內有授乳室和尿布台。</li>
@@ -535,6 +665,7 @@ details.src ul{margin-top:10px;font-size:14px;display:grid;gap:4px;overflow-wrap
     </ul></div>
     <div class="note check"><h3>出發前再確認</h3><ul>
       <li>柳橋市場走到產業技術紀念館要多久</li>
+      <li>ブリックエイジ 的團體菜單和訂位期限（過年連假會讓 4 個營業日提早）</li>
       <li>「中部地方廣場」是指哪個地方</li>
     </ul></div>
   </div>
@@ -554,7 +685,8 @@ details.src ul{margin-top:10px;font-size:14px;display:grid;gap:4px;overflow-wrap
     <li><time>09:30</time><div class="ev"><b>Royal Park 退房，行李寄放在飯店</b><p>11:00 前退房，退房後當天可以寄放行李。</p></div></li>
     <li class="move"><time>09:50</time><div class="ev">
       <span class="ride"><span class="line" style="--c:var(--meijo)">地鐵名城線</span><span class="leg">榮 → 上前津 · 4 分 · 210 日圓</span></span></div></li>
-    <li><time>10:00</time><div class="ev"><b>大須商店街</b><p>各店營業時間不同，大約 10 點後陸續開門。在大須吃午餐。</p></div></li>
+    <li><time>10:00</time><div class="ev"><b>大須商店街</b><p>各店營業時間不同，大約 10 點後陸續開門。</p></div></li>
+    <li><time>11:30</time><div class="ev"><b>午餐：チェザリ（上前津站走 5 分）</b></div></li>
     <li><time>12:45</time><div class="ev"><b>回飯店拿行李</b></div></li>
     <li class="move"><time>13:30</time><div class="ev">
       <span class="ride"><span class="line" style="--c:var(--car)">建議：包車 2 台</span><span class="leg">飯店 → 中部機場</span></span>
@@ -564,9 +696,22 @@ details.src ul{margin-top:10px;font-size:14px;display:grid;gap:4px;overflow-wrap
     <li><time>14:45</time><div class="ev"><b>Flight of Dreams 飛機主題館 <span class="pill tbd">或 AEON 待定</span></b>
       <p>免費入場，10:00–17:00。有 0–2 歲專區「ヒコーキの丘」，也有授乳室。</p>
       <p>想改去 AEON Mall 常滑：名鉄坐 1 站到りんくう常滑，出站走 1 分鐘，10:00–21:00。兩個選一個就好。</p></div></li>
+    <li><time>16:00</time><div class="ev"><b>提早吃晚餐：ザ・パイクブリューイング</b><p>就在 Flight of Dreams 3 樓。</p></div></li>
     <li><time>17:10</time><div class="ev"><b>星宇航空報到（第 1 航廈）</b></div></li>
     <li><time>19:40</time><div class="ev"><b>JX839 起飛</b><p>22:15 抵達桃園。</p></div></li>
   </ol>
+    <div class="meals"><h3>吃什麼</h3>
+      <div class="meal"><span class="when">午餐</span><div class="mb">
+        <p class="nm"><a href="https://tabelog.com/aichi/A2301/A230105/23008274/" target="_blank" rel="noopener">ピッツェリア ブラチェリア チェザリ</a> <span class="pill st-warn">要訂位</span></p>
+        <p class="meta">拿坡里披薩 · 食べログ 3.71 · 午餐每人 1–2 千 · 77 席，10–12 人可以包一區 · 嬰兒車可進 · 上菜快</p>
+        <p class="baby"><b>1.7 歲</b>蔬菜湯 1,045 円、瑪格麗特披薩 1,650 円</p>
+        <p class="alt"><b>備選</b>すゞ家 赤門店（洋食 3.71，100 席，有和室包廂，可訂）</p></div></div>
+      <div class="meal"><span class="when">晚餐</span><div class="mb">
+        <p class="nm"><a href="https://tabelog.com/aichi/A2304/A230402/23068756/" target="_blank" rel="noopener">ザ・パイクブリューイング</a> <span class="pill st-warn">要訂位</span></p>
+        <p class="meta">漢堡、義式 · 食べログ 3.47 · 每人 2–3 千 · 120 席 · 嬰兒車可進 · 最後點餐 19:30</p>
+        <p class="baby"><b>1.7 歲</b>菜單沒有確定適合的，建議自帶飯糰、香蕉（能不能帶進去訂位時問）</p>
+        <p class="alt"><b>備選</b>まるは食堂 中部国際空港店（海鮮 3.45，66 席，不能訂）</p></div></div>
+    </div>
   <div class="notes">
     <div class="note kid"><h3>帶小孩、長輩</h3><ul>
       <li>機場可以免費借嬰兒車，第 1 航廈幾乎每間廁所旁都有授乳室。</li>
@@ -574,7 +719,8 @@ details.src ul{margin-top:10px;font-size:14px;display:grid;gap:4px;overflow-wrap
     <div class="note check"><h3>出發前再確認</h3><ul>
       <li>星宇的報到櫃台位置和開櫃時間（舊資料是起飛前 2.5 小時）</li>
       <li>9 人座送機車的報價</li>
-      <li>下午去 Flight of Dreams 還是 AEON</li>
+      <li>下午去 Flight of Dreams 還是 AEON（選 AEON 的話，晚餐還是回機場吃）</li>
+      <li>Flight of Dreams 2 樓育嬰室有沒有泡奶熱水、有沒有微波爐</li>
     </ul></div>
   </div>
 </section>
@@ -587,11 +733,17 @@ details.src ul{margin-top:10px;font-size:14px;display:grid;gap:4px;overflow-wrap
     <li><input type="checkbox" id="c2"><label for="c2"><span class="when">12 月上旬</span>詢價 1/5 包車：2 台 9 人座、冬季輪胎加雪鏈、2 張兒童座椅、確認是營業用車</label></li>
     <li><input type="checkbox" id="c3"><label for="c3"><span class="when">12 月上旬</span>預約 1/8 送機：2 台 9 人座，13:30 從飯店出發</label></li>
     <li><input type="checkbox" id="c4"><label for="c4"><span class="when">12 月上旬</span>（可選）查 JR 特急「ひだ」票價和班次，當 1/5 的另一個選項</label></li>
+    <li><input type="checkbox" id="c9"><label for="c9"><span class="when">12 月上旬</span>打電話訂餐廳（卡片上標「要訂位」的店），順便問：過年有沒有營業、能不能自帶寶寶食物、有沒有兒童椅。1/7 ブリックエイジ、けしき 包場最優先</label></li>
     <li><input type="checkbox" id="c5"><label for="c5"><span class="when">12 月中</span>查官方新公告：水族館 1 月日曆、高島屋新年營業、近鉄新年加開、熱田神宮官網</label></li>
     <li><input type="checkbox" id="c6"><label for="c6"><span class="when">出發前一週</span>用乘換案內輸入實際日期，重查所有電車時刻；確認星宇報到時間</label></li>
     <li><input type="checkbox" id="c7"><label for="c7"><span class="when">1/4 晚上</span>看 NEXCO 路況和天氣，決定 1/5 去高山還是走市區備案</label></li>
     <li><input type="checkbox" id="c8"><label for="c8"><span class="when">待定</span>B 組班機、「中部地方廣場」地點、1/8 下午去 Flight of Dreams 還是 AEON</label></li>
   </ul>
+  <div class="say">
+    <h3>打電話訂位時照著唸</h3>
+    <p class="ja">1月○日の○時ごろ、大人9名・子ども2名（4歳と1歳7か月）で予約したいです。1歳7か月の子どもが食べる離乳食（おにぎり・おかゆ・バナナなど）を持ち込んでもよろしいでしょうか。子ども用の椅子と、ベビーカーを置く場所はありますか。</p>
+    <p class="zh">意思：想訂 1 月○日○點，大人 9 位、小孩 2 位（4 歲、1 歲 7 個月）。1.7 歲的寶寶可以吃自己帶的飯糰、粥、香蕉嗎？有兒童椅和放嬰兒車的地方嗎？（A 組 1/1–1/3 是大人 4 位、小孩 1 位）</p>
+  </div>
   <p class="lead" style="font-size:13px">打勾只記在你自己的手機或電腦上，別人看不到。</p>
 </section>
 
@@ -636,12 +788,13 @@ details.src ul{margin-top:10px;font-size:14px;display:grid;gap:4px;overflow-wrap
       <li><a href="https://laws.e-gov.go.jp/law/335CO0000000270" target="_blank" rel="noopener">道路交通法施行令（兒童座椅免除）</a></li>
       <li><a href="https://mitsui-shopping-park.com/lalaport/minatoaquls/hour/" target="_blank" rel="noopener">Lalaport 營業時間</a>｜<a href="https://mitsui-shopping-park.com/lalaport/minatoaquls/service/baby.html" target="_blank" rel="noopener">嬰兒設施</a>｜<a href="https://bandainamco-am.co.jp/kids/asobiparkplus/loc/nagoyaminato.html" target="_blank" rel="noopener">あそびパーク PLUS</a></li>
       <li><a href="https://www.centrair.jp/service/baggage-storage.html" target="_blank" rel="noopener">中部機場 行李寄放</a>｜<a href="https://www.centrair.jp/flight-of-dreams/" target="_blank" rel="noopener">Flight of Dreams</a>｜<a href="https://tokoname.aeonmall.jp/access" target="_blank" rel="noopener">AEON Mall 常滑</a></li>
+      <li>餐廳：食べログ（日文版）各店家頁，評分、座位、能不能帶小孩都是 2026/11 查的</li>
       <li>電車時刻：名鉄官方轉乘查詢、Jorudan（以 2027 年 1 月日期查詢）</li>
     </ul>
   </details>
 </section>
 
-<p class="foot">資料查詢日：2026/11/25｜行程 v2</p>
+<p class="foot">資料查詢日：2026/11/26｜行程 v3（加上餐廳）</p>
 </main>
 </div>
 
